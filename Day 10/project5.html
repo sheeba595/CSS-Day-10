@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    display: grid;
+    height: 100vh;
+
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: 60px 1fr 50px;
+
+    grid-template-areas:
+        "nav nav"
+        "sidebar content"
+        "footer footer";
+}
+
+.nav {
+    grid-area: nav;
+    background: #111;
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background: #003366;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar ul li {
+    margin: 20px 0;
+    list-style: none;
+}
+
+.content {
+    grid-area: content;
+    padding: 20px;
+
+     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+.footer {
+    grid-area: footer;
+    background: #222;
+    color: white;
+    text-align: center;
+    padding-top: 12px;
+}
+
+</style>
+<body>
+    <div class="container">
+
+    <nav class="nav">Admin Panel</nav>
+
+    <aside class="sidebar">
+        <ul>
+            <li>Dashboard</li>
+            <li>Users</li>
+            <li>Reports</li>
+            <li>Settings</li>
+            <li>Logout</li>
+        </ul>
+    </aside>
+
+    <main class="content">
+        <div class="card">Total Users </div>
+        <div class="card">Monthly Sales</div>
+        <div class="card">Notifications</div>
+        <div class="card">Recent Activity</div>
+    </main>
+
+    <footer class="footer">© 2025 Admin Panel</footer>
+
+</div>
+
+</body>
+</html>

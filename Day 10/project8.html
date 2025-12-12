@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ</title>
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+.heading {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 30px;
+}
+
+.faq-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+ .faq {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.question {
+    font-size: 18px;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-bottom: 10px;
+}
+
+ .answer {
+    display: none;
+    color: #444;
+    line-height: 1.4;
+}
+
+ .answer.show {
+    display: block;
+}
+
+ @media (max-width: 700px) {
+    .faq-container {
+        grid-template-columns: 1fr;  
+     }
+}
+
+</style>
+<body>
+    <h1 class="heading">Frequently Asked Questions</h1>
+
+<div class="faq-container">
+
+    <div class="faq">
+        <h3 class="question">What is your refund policy?</h3>
+        <p class="answer">We offer a 7-day refund policy for all courses.</p>
+    </div>
+
+    <div class="faq">
+        <h3 class="question">Do you provide certificates?</h3>
+        <p class="answer">Yes, certificates are provided after successful completion.</p>
+    </div>
+
+    <div class="faq">
+        <h3 class="question">Are classes live or recorded?</h3>
+        <p class="answer">We provide both live and recorded sessions.</p>
+    </div>
+
+    <div class="faq">
+        <h3 class="question">Can I access courses on mobile?</h3>
+        <p class="answer">Yes, all courses are fully mobile-friendly.</p>
+    </div>
+
+</div>
+
+<script>
+    const questions = document.querySelectorAll(".question");
+
+    questions.forEach(q => {
+        q.addEventListener("click", () => {
+            q.nextElementSibling.classList.toggle("show");
+        });
+    });
+</script>
+
+</body>
+</html>
